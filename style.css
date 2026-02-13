@@ -1,0 +1,397 @@
+/* Reset and Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    color: #d32f2f;
+    background: linear-gradient(135deg, #ffe6e6 0%, #ffcccc 50%, #ffb3b3 100%);
+}
+
+#canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* ===== Floating Memory Hearts ===== */
+#memory-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.memory-heart {
+    position: absolute;
+    left: var(--x-start);
+    bottom: -200px;
+    animation: floatUp var(--duration) ease-in-out var(--delay) infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(-5deg) scale(0.9);
+        opacity: 0;
+    }
+
+    5% {
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(-50vh) rotate(5deg) scale(1);
+    }
+
+    95% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-120vh) rotate(-3deg) scale(0.95);
+        opacity: 0;
+    }
+}
+
+.heart-frame {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    /* Heart shape using clip-path */
+    clip-path: path("M60 100 C20 70, 0 40, 0 25 C0 10, 15 0, 30 0 C45 0, 55 10, 60 25 C65 10, 75 0, 90 0 C105 0, 120 10, 120 25 C120 40, 100 70, 60 100 Z");
+    background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+    box-shadow: 0 10px 30px rgba(255, 0, 0, 0.3);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        box-shadow: 0 10px 30px rgba(255, 0, 0, 0.3);
+    }
+
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 15px 40px rgba(255, 0, 0, 0.5);
+    }
+}
+
+.heart-frame img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 95%;
+    height: 95%;
+    object-fit: cover;
+    clip-path: path("M60 100 C20 70, 0 40, 0 25 C0 10, 15 0, 30 0 C45 0, 55 10, 60 25 C65 10, 75 0, 90 0 C105 0, 120 10, 120 25 C120 40, 100 70, 60 100 Z");
+    border-radius: 5px;
+}
+
+/* Glow effect around heart */
+.heart-frame::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    background: radial-gradient(circle, rgba(255, 100, 100, 0.6) 0%, transparent 70%);
+    z-index: -1;
+    filter: blur(10px);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    0% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* ===== UI Layer ===== */
+#ui-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    pointer-events: none;
+}
+
+#main-text {
+    font-family: 'Pacifico', cursive;
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    color: #d32f2f;
+    text-shadow:
+        2px 2px 4px rgba(255, 255, 255, 0.8),
+        0 0 20px rgba(255, 100, 100, 0.5);
+    pointer-events: auto;
+    padding: 0 20px;
+    animation: textPulse 3s ease-in-out infinite;
+}
+
+@keyframes textPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+    pointer-events: auto;
+}
+
+button {
+    padding: 18px 40px;
+    font-size: 1.3rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+#yes-btn {
+    background: linear-gradient(135deg, #ff4081, #f50057, #ff1744);
+    color: white;
+    box-shadow:
+        0 4px 15px rgba(245, 0, 87, 0.4),
+        0 0 30px rgba(255, 64, 129, 0.3);
+    animation: yesGlow 2s ease-in-out infinite;
+}
+
+@keyframes yesGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 4px 15px rgba(245, 0, 87, 0.4), 0 0 30px rgba(255, 64, 129, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 6px 25px rgba(245, 0, 87, 0.6), 0 0 50px rgba(255, 64, 129, 0.5);
+    }
+}
+
+#yes-btn:hover {
+    transform: scale(1.15);
+    box-shadow: 0 8px 30px rgba(245, 0, 87, 0.7);
+}
+
+#no-btn {
+    background: white;
+    color: #f50057;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.1s ease;
+}
+
+#no-btn:hover {
+    transform: scale(0.95);
+}
+
+/* ===== Celebration Overlay ===== */
+#celebration {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 20;
+    background: linear-gradient(135deg, rgba(255, 220, 230, 0.98), rgba(255, 180, 200, 0.98));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Floating Kisses Container */
+.kisses-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.floating-kiss {
+    position: absolute;
+    font-size: 2rem;
+    animation: floatKiss 4s ease-in-out forwards;
+    opacity: 0;
+}
+
+@keyframes floatKiss {
+    0% {
+        transform: translateY(0) scale(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+        transform: translateY(-20vh) scale(1) rotate(10deg);
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100vh) scale(1.2) rotate(-10deg);
+        opacity: 0;
+    }
+}
+
+#celebration h1 {
+    font-family: 'Pacifico', cursive;
+    font-size: 3.5rem;
+    color: #d32f2f;
+    animation: celebrateBounce 1s ease-out, heartbeat 1.5s ease-in-out 1s infinite;
+    text-shadow:
+        0 0 30px rgba(255, 100, 100, 0.5),
+        0 0 60px rgba(255, 50, 100, 0.3);
+    z-index: 10;
+    padding: 0 20px;
+}
+
+@keyframes celebrateBounce {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    60% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+#celebration p {
+    font-size: 2.5rem;
+    color: #ff4081;
+    margin-top: 20px;
+    animation: fadeIn 1s ease-out 0.5s both, kissWiggle 1s ease-in-out 1.5s infinite;
+    z-index: 10;
+}
+
+@keyframes kissWiggle {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-3deg);
+    }
+
+    75% {
+        transform: rotate(3deg);
+    }
+}
+
+#celebration .sub-text {
+    font-size: 1.5rem;
+    color: #e91e63;
+    margin-top: 30px;
+    animation: fadeIn 1s ease-out 1s both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ===== Mobile Adjustments ===== */
+@media (max-width: 600px) {
+    #main-text {
+        font-size: 2rem;
+        padding: 0 15px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 1.1rem;
+    }
+
+    .heart-frame {
+        width: 90px;
+        height: 90px;
+        clip-path: path("M45 75 C15 52.5, 0 30, 0 18.75 C0 7.5, 11.25 0, 22.5 0 C33.75 0, 41.25 7.5, 45 18.75 C48.75 7.5, 56.25 0, 67.5 0 C78.75 0, 90 7.5, 90 18.75 C90 30, 75 52.5, 45 75 Z");
+    }
+
+    .heart-frame img {
+        clip-path: path("M45 75 C15 52.5, 0 30, 0 18.75 C0 7.5, 11.25 0, 22.5 0 C33.75 0, 41.25 7.5, 45 18.75 C48.75 7.5, 56.25 0, 67.5 0 C78.75 0, 90 7.5, 90 18.75 C90 30, 75 52.5, 45 75 Z");
+    }
+
+    #celebration h1 {
+        font-size: 2.5rem;
+    }
+
+    #celebration p {
+        font-size: 1.3rem;
+    }
+}
